@@ -5,8 +5,9 @@ Pakai hanya sprite yang Anda buat sendiri atau yang Anda punya hak/lisensinya.
 ## Cara pasang
 1. Salin file `.plist` dan `.png` atlas ke folder `skins/`.
 2. Salin `example_skin.json` jadi `skins/karakterku.json`, lalu sesuaikan.
-3. Di `scripts/game.gd`, isi kunci `"skin"` pada karakter yang diinginkan:
-   `"skin": "res://skins/karakterku.json"`
+3. Tidak ada yang perlu diisi di `game.gd`. Game otomatis memakai file `.json` pertama
+   di folder `skins/` (selain `example_skin.json`). Jika gagal, alasannya tampil kuning
+   di menu dan di dalam game.
 4. Push ke GitHub. Workflow akan meng-import gambar dan menyertakan `.plist`/`.json` ke APK.
 
 ## Format JSON

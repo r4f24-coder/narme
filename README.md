@@ -8,10 +8,8 @@ Semua visual digambar lewat kode, jadi tidak butuh aset gambar.
   (3 tingkat kesulitan).
 - **Survival**: lawan musuh per wave, bos tiap 5 wave.
 
-## Karakter orisinal
-- KAGE: seimbang
-- BAJA: berat, HP besar, serangan kuat
-- ANGIN: cepat, HP kecil
+## Karakter
+- HERO: karakter uji coba (satu-satunya karakter)
 
 ## Kontrol
 - Keyboard: A/D atau panah = gerak, W/Spasi = lompat, J/Z = serang (kombo 3 hit),

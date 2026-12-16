@@ -1,27 +1,34 @@
 extends RefCounted
-## Data bersama: daftar karakter orisinal, pilihan menu, setup input.
+## Data bersama: karakter, pilihan menu, pencarian skin, setup input.
 
 static var p1_char := 0
-static var difficulty := 1  # 0 mudah, 1 normal, 2 sulit
+static var difficulty := 1   # 0 mudah, 1 normal, 2 sulit
 static var skin_error := ""  # ditampilkan di layar bila skin gagal dimuat
 
+# Hanya satu karakter uji coba. Skin-nya dicari otomatis di folder skins/.
 const CHARS := [
 	{
-		"name": "KAGE", "desc": "Seimbang",
+		"name": "HERO", "desc": "Karakter uji coba",
 		"color": Color("3b6ea5"), "accent": Color("f2c14e"),
-		"hp": 140.0, "speed": 220.0, "dmg": 1.0, "jump": -540.0, "skin": "",
-	},
-	{
-		"name": "BAJA", "desc": "Berat dan kuat",
-		"color": Color("8c2f39"), "accent": Color("d9d9d9"),
-		"hp": 190.0, "speed": 170.0, "dmg": 1.2, "jump": -500.0, "skin": "",
-	},
-	{
-		"name": "ANGIN", "desc": "Cepat dan lincah",
-		"color": Color("2f8f5b"), "accent": Color("f4f1de"),
-		"hp": 110.0, "speed": 290.0, "dmg": 0.9, "jump": -610.0, "skin": "",
+		"hp": 140.0, "speed": 220.0, "dmg": 1.0, "jump": -540.0,
+		"skin": "",  # kosong = cari otomatis
 	},
 ]
+
+
+## Cari file konfigurasi skin: .json pertama di skins/ selain example_skin.json,
+## lalu hero.json, terakhir example_skin.json. Hasil kosong bila tidak ada.
+static func find_skin() -> String:
+	var names: Array = []
+	for n in DirAccess.get_files_at("res://skins"):
+		names.append(String(n))
+	names.append("hero.json")
+	for n in names:
+		if n.ends_with(".json") and n != "example_skin.json" and FileAccess.file_exists("res://skins/" + n):
+			return "res://skins/" + n
+	if FileAccess.file_exists("res://skins/example_skin.json"):
+		return "res://skins/example_skin.json"
+	return ""
 
 
 static func apply(f, idx: int) -> void:
@@ -33,18 +40,19 @@ static func apply(f, idx: int) -> void:
 	f.speed = c.speed
 	f.dmg_mult = c.dmg
 	f.jump_vel = c.jump
+
 	if f.is_player:
 		skin_error = ""
 	var sp: String = c.get("skin", "")
-	if sp != "":
-		var ok: bool = f.set_skin(sp)
-		if f.is_player and (not ok or f.skin_msg != ""):
-			skin_error = "SKIN %s %s: %s" % [c.name, "GAGAL" if not ok else "peringatan", f.skin_msg]
-	elif f.is_player:
-		for other in CHARS:
-			if other.get("skin", "") != "":
-				skin_error = "Karakter %s belum diberi skin (isi \"skin\" di game.gd)" % c.name
-				break
+	if sp == "":
+		sp = find_skin()
+	if sp == "":
+		if f.is_player:
+			skin_error = "Skin tidak ditemukan: taruh file .json, .plist, .png di folder skins/"
+		return
+	var ok: bool = f.set_skin(sp)
+	if f.is_player and (not ok or f.skin_msg != ""):
+		skin_error = "SKIN (%s) %s: %s" % [sp.get_file(), "GAGAL" if not ok else "peringatan", f.skin_msg]
 
 
 static func setup_input() -> void:

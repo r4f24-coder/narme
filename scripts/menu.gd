@@ -18,7 +18,7 @@ func _ready() -> void:
 		var b := Button.new()
 		b.toggle_mode = true
 		b.button_group = group
-		b.position = Vector2(140 + i * 340, 200)
+		b.position = Vector2(490 + i * 340, 200)
 		b.size = Vector2(300, 250)
 		b.button_pressed = (i == Game.p1_char)
 		b.pressed.connect(_on_char.bind(i))
@@ -33,7 +33,11 @@ func _ready() -> void:
 
 		# Jika karakter punya skin, tampilkan animasi idle-nya menggantikan kotak warna.
 		var sp: String = c.get("skin", "")
-		if sp != "":
+		if sp == "":
+			sp = Game.find_skin()
+		if sp == "":
+			_warn("Skin tidak ditemukan: taruh file .json, .plist, .png di folder skins/")
+		else:
 			var s = SkinScript.new()
 			var ok: bool = s.setup(sp)
 			var err: String = s.error
@@ -118,6 +122,6 @@ func _draw() -> void:
 		draw_rect(Rect2(0, i * 60, 1280, 61), c)
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(0, 100), "SHADOW BRAWL", HORIZONTAL_ALIGNMENT_CENTER, 1280, 72)
-	draw_string(font, Vector2(0, 160), "Pilih karakter", HORIZONTAL_ALIGNMENT_CENTER, 1280, 28)
+	draw_string(font, Vector2(0, 160), "Karakter uji coba", HORIZONTAL_ALIGNMENT_CENTER, 1280, 28)
 	if warn_text != "":
 		draw_string(font, Vector2(0, 188), warn_text, HORIZONTAL_ALIGNMENT_CENTER, 1280, 20, Color("ffd166"))

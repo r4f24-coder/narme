@@ -1,6 +1,6 @@
 {
   "sheets": [
-    { "plist": "res://skins/Hiruzen.plist" }
+    { "plist": "res://skins/hero.plist" }
   ],
   "scale": 2.0,
   "anchor": [0.5, 1.0],
