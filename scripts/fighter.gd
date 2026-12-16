@@ -15,8 +15,8 @@ const GROUND_Y := 600.0
 
 # Data kombo 3 pukulan
 const ATK_DMG := [8.0, 8.0, 16.0]
-const ATK_DUR := [0.30, 0.30, 0.45]
-const ATK_HIT := [0.10, 0.10, 0.18]
+const ATK_DUR := [0.60, 0.30, 0.45]
+const ATK_HIT := [0.25, 0.10, 0.18]
 const ATK_REACH := [85.0, 85.0, 105.0]
 
 const SKILL1_COST := 30.0  # tembakan energi
