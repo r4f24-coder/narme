@@ -2,7 +2,11 @@ extends Control
 ## Menu utama: pilih karakter, kesulitan, lalu mulai 1 vs 1 atau Survival.
 
 const Game = preload("res://scripts/game.gd")
+const SkinScript = preload("res://scripts/skin_sprite.gd")
 const DIFF_NAMES := ["MUDAH", "NORMAL", "SULIT"]
+
+var previews := []     # animasi idle skin di kartu karakter
+var warn_text := ""    # alasan skin gagal dimuat (tampil kuning)
 
 var diff_button: Button
 
@@ -26,6 +30,25 @@ func _ready() -> void:
 		sw.size = Vector2(80, 80)
 		sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(sw)
+
+		# Jika karakter punya skin, tampilkan animasi idle-nya menggantikan kotak warna.
+		var sp: String = c.get("skin", "")
+		if sp != "":
+			var s = SkinScript.new()
+			var ok: bool = s.setup(sp)
+			var err: String = s.error
+			if ok:
+				var holder := Node2D.new()
+				holder.position = Vector2(150, 105)
+				b.add_child(holder)
+				holder.add_child(s)
+				previews.append({"holder": holder, "skin": s})
+				sw.visible = false
+				if err != "":
+					_warn("SKIN %s peringatan: %s" % [c.name, err])
+			else:
+				s.free()
+				_warn("SKIN %s GAGAL: %s" % [c.name, err])
 
 		var l := Label.new()
 		l.text = "%s\n%s\nHP %d   SPD %d   ATK x%.1f" % [c.name, c.desc, int(c.hp), int(c.speed), c.dmg]
@@ -69,6 +92,21 @@ func _refresh_diff() -> void:
 	diff_button.text = "CPU: " + DIFF_NAMES[Game.difficulty]
 
 
+func _warn(msg: String) -> void:
+	warn_text = msg if warn_text == "" else warn_text + "  |  " + msg
+
+
+func _process(_delta: float) -> void:
+	var t := Time.get_ticks_msec() / 1000.0
+	for p in previews:
+		var s = p.skin
+		s.pose("idle", t, -1.0, 1, false)
+		if s.tex != null:
+			var h: float = s.tex.get_size().y * s.scale_f
+			var k := clampf(95.0 / maxf(h, 1.0), 0.2, 1.5)
+			p.holder.scale = Vector2(k, k)
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		get_tree().quit()
@@ -81,3 +119,5 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(0, 100), "SHADOW BRAWL", HORIZONTAL_ALIGNMENT_CENTER, 1280, 72)
 	draw_string(font, Vector2(0, 160), "Pilih karakter", HORIZONTAL_ALIGNMENT_CENTER, 1280, 28)
+	if warn_text != "":
+		draw_string(font, Vector2(0, 188), warn_text, HORIZONTAL_ALIGNMENT_CENTER, 1280, 20, Color("ffd166"))

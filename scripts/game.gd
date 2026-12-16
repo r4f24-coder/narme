@@ -3,6 +3,7 @@ extends RefCounted
 
 static var p1_char := 0
 static var difficulty := 1  # 0 mudah, 1 normal, 2 sulit
+static var skin_error := ""  # ditampilkan di layar bila skin gagal dimuat
 
 const CHARS := [
 	{
@@ -32,10 +33,18 @@ static func apply(f, idx: int) -> void:
 	f.speed = c.speed
 	f.dmg_mult = c.dmg
 	f.jump_vel = c.jump
+	if f.is_player:
+		skin_error = ""
 	var sp: String = c.get("skin", "")
 	if sp != "":
-		if not f.set_skin(sp):
-			push_warning("Skin gagal dimuat, memakai gambar bawaan: " + sp)
+		var ok: bool = f.set_skin(sp)
+		if f.is_player and (not ok or f.skin_msg != ""):
+			skin_error = "SKIN %s %s: %s" % [c.name, "GAGAL" if not ok else "peringatan", f.skin_msg]
+	elif f.is_player:
+		for other in CHARS:
+			if other.get("skin", "") != "":
+				skin_error = "Karakter %s belum diberi skin (isi \"skin\" di game.gd)" % c.name
+				break
 
 
 static func setup_input() -> void:

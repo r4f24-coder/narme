@@ -1,7 +1,7 @@
 extends Node2D
 ## Petarung 2D side-view. Dipakai untuk pemain (input) maupun musuh (AI).
-## Semua visual digambar lewat kode; ganti _draw() dengan AnimatedSprite2D
-## kalau nanti ingin memakai sprite sendiri.
+## Tampilan bawaan digambar lewat kode. Untuk sprite atlas (.plist + .png) file ini
+## TIDAK perlu diubah: isi "skin" di scripts/game.gd dan lihat skins/README.md.
 
 signal died(fighter)
 
@@ -15,8 +15,8 @@ const GROUND_Y := 600.0
 
 # Data kombo 3 pukulan
 const ATK_DMG := [8.0, 8.0, 16.0]
-const ATK_DUR := [0.60, 0.30, 0.45]
-const ATK_HIT := [0.25, 0.10, 0.18]
+const ATK_DUR := [0.30, 0.30, 0.45]
+const ATK_HIT := [0.10, 0.10, 0.18]
 const ATK_REACH := [85.0, 85.0, 105.0]
 
 const SKILL1_COST := 30.0  # tembakan energi
@@ -57,6 +57,7 @@ var ai_dir := 0.0
 var ai_atk_cd := 0.0
 var ai_mult := 1.0  # skala agresivitas CPU (0.5 mudah, 1.8 sulit)
 var skin = null     # node skin_sprite.gd bila memakai sprite atlas
+var skin_msg := ""  # pesan galat/peringatan dari pemuatan skin
 
 
 func _ready() -> void:
@@ -72,7 +73,9 @@ func is_dead() -> bool:
 
 func set_skin(path: String) -> bool:
 	var s = SkinScript.new()
-	if not s.setup(path):
+	var ok: bool = s.setup(path)
+	skin_msg = s.error
+	if not ok:
 		s.free()
 		return false
 	add_child(s)

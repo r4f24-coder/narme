@@ -24,16 +24,21 @@ var offset := Vector2.ZERO
 var faces_right := true
 var display_height := 100.0
 var tex: Texture2D = null
+var error := ""
+
+
+func _fail(msg: String) -> bool:
+	error = msg
+	push_warning("Skin: " + msg)
+	return false
 
 
 func setup(path: String) -> bool:
 	if not FileAccess.file_exists(path):
-		push_warning("Skin: file konfigurasi tidak ada: " + path)
-		return false
+		return _fail("file konfigurasi tidak ada: " + path)
 	var cfg = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(cfg) != TYPE_DICTIONARY:
-		push_warning("Skin: JSON tidak valid: " + path)
-		return false
+		return _fail("JSON tidak valid (cek tanda { } dan koma): " + path)
 
 	atlas = AtlasScript.new()
 	atlas.rotate_cw = str(cfg.get("rotate_back", "ccw")).to_lower() == "cw"
@@ -43,7 +48,7 @@ func setup(path: String) -> bool:
 		if typeof(s) == TYPE_DICTIONARY and atlas.load_sheet(str(s.get("plist", "")), str(s.get("png", ""))):
 			loaded = true
 	if not loaded:
-		return false
+		return _fail(atlas.error if atlas.error != "" else "daftar 'sheets' kosong")
 
 	scale_f = float(cfg.get("scale", 2.0))
 	var an: Array = cfg.get("anchor", [0.5, 1.0])
@@ -54,6 +59,7 @@ func setup(path: String) -> bool:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 	var defs: Dictionary = cfg.get("animations", {})
+	var missing: Array = []
 	for aname in defs:
 		var d: Dictionary = defs[aname]
 		var names: Array = []
@@ -64,14 +70,18 @@ func setup(path: String) -> bool:
 		elif d.has("prefix"):
 			names = atlas.names_with_prefix(str(d["prefix"]))
 		if names.is_empty():
-			push_warning("Skin: animasi '%s' tidak punya frame (cek prefix/frames)" % aname)
+			missing.append(str(aname))
 			continue
 		anims[str(aname)] = {
 			"frames": names,
 			"fps": float(d.get("fps", 8.0)),
 			"loop": bool(d.get("loop", false)),
 		}
-	return not anims.is_empty()
+	if anims.is_empty():
+		return _fail("tidak ada frame yang cocok dengan prefix (%s)" % ", ".join(missing))
+	if not missing.is_empty():
+		error = "prefix tidak cocok untuk: " + ", ".join(missing)
+	return true
 
 
 func _resolve(n: String) -> String:

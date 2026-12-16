@@ -8,6 +8,7 @@ extends RefCounted
 # Default: dikembalikan dengan putaran berlawanan arah jarum jam.
 # Jika sprite terlihat miring, set "rotate_back": "cw" di file skin .json.
 var rotate_cw := false
+var error := ""
 
 var frames := {}   # nama -> {rect, rotated, src_pos, src_size, sheet}
 var images := []   # Image per sheet
@@ -21,12 +22,10 @@ func _init() -> void:
 
 func load_sheet(plist_path: String, png_path: String = "") -> bool:
 	if not FileAccess.file_exists(plist_path):
-		push_warning("Skin: plist tidak ditemukan: " + plist_path)
-		return false
+		return _fail("plist tidak ditemukan: " + plist_path)
 	var root = _parse(FileAccess.get_file_as_string(plist_path))
 	if typeof(root) != TYPE_DICTIONARY or not root.has("frames"):
-		push_warning("Skin: format plist tidak dikenali: " + plist_path)
-		return false
+		return _fail("format plist tidak dikenali: " + plist_path)
 
 	if png_path == "":
 		var tex_name := plist_path.get_file().get_basename() + ".png"
@@ -36,8 +35,7 @@ func load_sheet(plist_path: String, png_path: String = "") -> bool:
 
 	var tex = load(png_path)
 	if tex == null or not (tex is Texture2D):
-		push_warning("Skin: gambar atlas tidak ditemukan/ter-import: " + png_path)
-		return false
+		return _fail("gambar atlas tidak ditemukan/ter-import: " + png_path)
 	var img: Image = tex.get_image()
 	if img.is_compressed():
 		img.decompress()
@@ -63,7 +61,15 @@ func load_sheet(plist_path: String, png_path: String = "") -> bool:
 			"src_size": Vector2i(int(ss[0]), int(ss[1])),
 			"sheet": sheet,
 		}
+	if frames.is_empty():
+		return _fail("plist terbaca tetapi tidak ada frame: " + plist_path)
 	return true
+
+
+func _fail(msg: String) -> bool:
+	error = msg
+	push_warning("Skin: " + msg)
+	return false
 
 
 func has_frame(fname: String) -> bool:

@@ -1,6 +1,8 @@
 extends Control
 ## HUD + tombol sentuh multitouch (digambar manual, tanpa tekstur).
 
+const Game = preload("res://scripts/game.gd")
+
 var main = null
 var buttons := {}
 var fingers := {}
@@ -80,6 +82,8 @@ func _draw() -> void:
 	draw_rect(Rect2(20, 52, 304, 18), Color(0, 0, 0, 0.6))
 	draw_rect(Rect2(22, 54, 300.0 * p.energy / p.max_energy, 14), Color("3fa7ff"))
 	draw_string(font, Vector2(30, 40), "HP", HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
+	if Game.skin_error != "":
+		draw_string(font, Vector2(20, 102), Game.skin_error, HORIZONTAL_ALIGNMENT_LEFT, 1240, 20, Color("ffd166"))
 
 	draw_string(font, Vector2(1060, 40), "WAVE %d" % main.wave, HORIZONTAL_ALIGNMENT_LEFT, -1, 26)
 	draw_string(font, Vector2(1060, 72), "SKOR %d" % main.score, HORIZONTAL_ALIGNMENT_LEFT, -1, 22)

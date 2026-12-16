@@ -1,9 +1,6 @@
 extends "res://scripts/hud.gd"
 ## HUD mode 1 vs 1: bar HP/energi kedua petarung, timer, penanda ronde, pesan.
 
-const Game = preload("res://scripts/game.gd")
-
-
 func _exit_tree() -> void:
 	for a in pressed:
 		Input.action_release(a)
@@ -24,6 +21,8 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	var a = main.p1
 	var b = main.p2
+	if Game.skin_error != "":
+		draw_string(font, Vector2(20, 126), Game.skin_error, HORIZONTAL_ALIGNMENT_LEFT, 1240, 20, Color("ffd166"))
 
 	if is_instance_valid(a):
 		_bar(40, 520, a.hp / a.max_hp, Color("e63946"), false, 24, 28)
