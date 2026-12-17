@@ -225,7 +225,7 @@
                 <key>sourceSize</key>
                 <string>{40,65}</string>
             </dict>
-            <key>Hiruzen_Attack1_001.png</key>
+            <key>Hiruzen_NAttack_001.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{697,576},{55,64}}</string>
@@ -238,7 +238,7 @@
                 <key>sourceSize</key>
                 <string>{55,64}</string>
             </dict>
-            <key>Hiruzen_Attack1_002.png</key>
+            <key>Hiruzen_NAttack_002.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{554,524},{82,65}}</string>
@@ -251,7 +251,7 @@
                 <key>sourceSize</key>
                 <string>{82,65}</string>
             </dict>
-            <key>Hiruzen_Attack1_003.png</key>
+            <key>Hiruzen_NAttack_003.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{707,283},{77,65}}</string>
@@ -264,7 +264,7 @@
                 <key>sourceSize</key>
                 <string>{77,65}</string>
             </dict>
-            <key>Hiruzen_Attack1_004.png</key>
+            <key>Hiruzen_NAttack_004.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{449,237},{41,58}}</string>
@@ -290,7 +290,7 @@
                 <key>sourceSize</key>
                 <string>{71,64}</string>
             </dict>
-            <key>Hiruzen_Attack1_006.png</key>
+            <key>Hiruzen_NAttack_006.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{833,543},{63,64}}</string>
@@ -303,7 +303,7 @@
                 <key>sourceSize</key>
                 <string>{63,64}</string>
             </dict>
-            <key>Hiruzen_Attack1_007.png</key>
+            <key>Hiruzen_NAttack_007.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{637,367},{52,72}}</string>
@@ -316,7 +316,7 @@
                 <key>sourceSize</key>
                 <string>{52,72}</string>
             </dict>
-            <key>Hiruzen_Attack1_008.png</key>
+            <key>Hiruzen_NAttack_008.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{160,237},{43,73}}</string>
@@ -329,7 +329,7 @@
                 <key>sourceSize</key>
                 <string>{43,73}</string>
             </dict>
-            <key>Hiruzen_Attack1_009.png</key>
+            <key>Hiruzen_NAttack_009.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{572,283},{82,66}}</string>
@@ -342,7 +342,7 @@
                 <key>sourceSize</key>
                 <string>{82,66}</string>
             </dict>
-            <key>Hiruzen_Attack1_010.png</key>
+            <key>Hiruzen_NAttack_010.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{841,237},{74,66}}</string>
@@ -355,7 +355,7 @@
                 <key>sourceSize</key>
                 <string>{74,66}</string>
             </dict>
-            <key>Hiruzen_Skill1_001.png</key>
+            <key>Hiruzen_Skill01_001.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{2,237},{44,78}}</string>
@@ -368,7 +368,7 @@
                 <key>sourceSize</key>
                 <string>{44,78}</string>
             </dict>
-            <key>Hiruzen_Skill1_002.png</key>
+            <key>Hiruzen_Skill01_002.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{82,237},{44,76}}</string>
@@ -381,7 +381,7 @@
                 <key>sourceSize</key>
                 <string>{44,76}</string>
             </dict>
-            <key>Hiruzen_Skill2_001.png</key>
+            <key>Hiruzen_Skill02_001.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{785,360},{51,73}}</string>
@@ -394,7 +394,7 @@
                 <key>sourceSize</key>
                 <string>{111,107}</string>
             </dict>
-            <key>Hiruzen_Skill2_002.png</key>
+            <key>Hiruzen_Skill02_002.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{640,283},{65,81}}</string>
@@ -407,7 +407,7 @@
                 <key>sourceSize</key>
                 <string>{111,107}</string>
             </dict>
-            <key>Hiruzen_Skill2_004.png</key>
+            <key>Hiruzen_Skill02_004.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{394,928},{89,101}}</string>
@@ -420,7 +420,7 @@
                 <key>sourceSize</key>
                 <string>{111,107}</string>
             </dict>
-            <key>Hiruzen_Skill2_006.png</key>
+            <key>Hiruzen_Skill02_006.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{436,691},{89,101}}</string>
@@ -433,7 +433,7 @@
                 <key>sourceSize</key>
                 <string>{111,107}</string>
             </dict>
-            <key>Hiruzen_Skill2_007.png</key>
+            <key>Hiruzen_Skill02_007.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{961,632},{61,61}}</string>
@@ -446,7 +446,7 @@
                 <key>sourceSize</key>
                 <string>{111,107}</string>
             </dict>
-            <key>Hiruzen_Skill2_008.png</key>
+            <key>Hiruzen_Skill02_008.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{572,367},{53,63}}</string>
@@ -459,7 +459,7 @@
                 <key>sourceSize</key>
                 <string>{111,107}</string>
             </dict>
-            <key>Hiruzen_Skill2_009.png</key>
+            <key>Hiruzen_Skill02_009.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{899,566},{63,59}}</string>
@@ -472,7 +472,7 @@
                 <key>sourceSize</key>
                 <string>{111,107}</string>
             </dict>
-            <key>Hiruzen_Skill2_010.png</key>
+            <key>Hiruzen_Skill02_010.png</key>
             <dict>
                 <key>frame</key>
                 <string>{{766,678},{61,59}}</string>
