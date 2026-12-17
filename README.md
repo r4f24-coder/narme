@@ -1,27 +1,36 @@
-# Shadow Brawl
+# Skin sprite (atlas TexturePacker)
 
-Game fighting 2D orisinal untuk Android, dibuat dengan Godot 4.2.
-Semua visual digambar lewat kode, jadi tidak butuh aset gambar.
+Pakai hanya sprite yang Anda buat sendiri atau yang Anda punya hak/lisensinya.
 
-## Mode
-- **1 vs 1**: gaya MUGEN, ronde terbaik dari 3, timer 60 detik, lawan CPU
-  (3 tingkat kesulitan).
-- **Survival**: lawan musuh per wave, bos tiap 5 wave.
+## Cara pasang
+1. Salin file `.plist` dan `.png` atlas ke folder `skins/`.
+2. Salin `example_skin.json` jadi `skins/karakterku.json`, lalu sesuaikan.
+3. Tidak ada yang perlu diisi di `game.gd`. Game otomatis memakai file `.json` pertama
+   di folder `skins/` (selain `example_skin.json`). Jika gagal, alasannya tampil kuning
+   di menu dan di dalam game.
+4. Push ke GitHub. Workflow akan meng-import gambar dan menyertakan `.plist`/`.json` ke APK.
 
-## Karakter
-- HERO: karakter uji coba (satu-satunya karakter)
+## Format JSON
+- `sheets`: daftar atlas. Tiap item `{ "plist": "...", "png": "..." }`.
+  `png` boleh dikosongkan, nama gambar diambil dari `textureFileName` di plist.
+  Boleh lebih dari satu sheet (mis. sheet badan dan sheet jurus).
+- `scale`: pembesaran sprite (pixel art biasanya 2.0).
+- `anchor`: titik pijak di kanvas frame, pecahan lebar/tinggi. `[0.5, 1.0]` = tengah-bawah.
+- `offset`: geser tambahan dalam piksel layar `[x, y]`.
+- `faces_right`: `true` jika sprite aslinya menghadap kanan, `false` jika menghadap kiri.
+- `rotate_back`: arah mengembalikan frame yang diputar di sheet. Default `"ccw"`.
+  Jika sebagian sprite terlihat miring/terbalik, ganti `"cw"`.
+- `animations`: nama animasi -> `{ "prefix": "...", "fps": 8, "loop": true }`
+  atau `{ "frames": ["a.png", "b.png"] }` untuk daftar eksplisit.
+  Frame dengan prefix yang sama diurutkan menurut nama (natural sort).
 
-## Kontrol
-- Keyboard: A/D atau panah = gerak, W/Spasi = lompat, J/Z = serang (kombo 3 hit),
-  K/X = tembakan energi, L/C = dash strike, Esc = kembali ke menu
-- Layar sentuh: tombol virtual muncul otomatis di HP. Tombol Back = kembali.
+## Nama animasi yang dipakai game
+`idle`, `walk`, `jump`, `attack1`, `attack2`, `attack3`, `skill1`, `skill2`, `hurt`, `down`.
+Animasi serangan, jurus, dan terluka diputar pas selama durasi aksinya.
+Yang tidak ada akan memakai pengganti (mis. `attack3` -> `attack2` -> `attack1`, atau `idle`).
 
-## Build APK lewat GitHub (tanpa Android Studio)
-1. Push folder ini ke repositori GitHub (branch `main`).
-2. Buka tab Actions, jalankan workflow "Build APK" (juga otomatis tiap push).
-3. Unduh artifact `ShadowBrawl-apk` setelah selesai.
-
-## Pakai sprite sendiri (atlas .plist + .png)
-Game bisa memakai atlas format TexturePacker untuk karakter. Pakai hanya sprite
-yang Anda buat sendiri atau yang Anda punya hak/lisensinya. Panduan ada di
-`skins/README.md` dan contoh konfigurasi di `skins/example_skin.json`.
+## Penyetelan
+- Sprite melayang/tenggelam: ubah `anchor` y atau `offset`.
+- Kaki tidak sejajar antar animasi: kanvas frame berbeda ukuran, atur `anchor` per skin.
+- Jika konfigurasi gagal dimuat, karakter kembali memakai gambar bawaan dan peringatan
+  muncul di log Godot.
